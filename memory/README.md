@@ -46,4 +46,4 @@ Both containers restart automatically. The memory DB lives in `./memory/memory.d
 2. Give it the proxy's endpoint — the `baseURL` from [proxy.json](proxy.json) (or `http://<host>:14000`).
 3. After the integration is set up, **enable it for your conversation agent**: open the LLM/conversation integration's options and add the memory server to its list of exposed tools/services. Until you do this the model can't see `memory_search`, even though the integration is connected.
 
-Once exposed, the `memory_search` tool shows up to the model and the primary prompt's memory rules take effect.
+Once exposed, the search tool shows up to the model as **`mcp-proxy__memory_search`** — Home Assistant always prefixes tool names with the MCP server's name (slugified from `mcpProxy.name` in proxy.json, which is `"MCP Proxy"`), so the prompts must reference it with the prefix. The primary prompt's memory rules take effect from there.
