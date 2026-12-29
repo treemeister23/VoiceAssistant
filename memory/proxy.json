@@ -1,6 +1,7 @@
 {
   "mcpProxy": {
     "name": "MCP Proxy",
+    "version": "1.8.0",
     "baseURL": "https://mcp.example.com",
     "addr": ":9090",
     "type": "streamable-http"

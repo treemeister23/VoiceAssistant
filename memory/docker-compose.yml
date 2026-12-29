@@ -1,7 +1,7 @@
 services:
   mcp-proxy:
     container_name: mcp-proxy
-    image: ghcr.io/tbxark/mcp-proxy:latest
+    image: ghcr.io/tbxark/mcp-proxy:v1.8.0
     restart: always
     volumes:
       - ./proxy.json:/config/config.json
