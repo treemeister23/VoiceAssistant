@@ -28,8 +28,9 @@
 # Show's name in Home Assistant, lowercased with spaces/punctuation turned into
 # underscores (e.g. "Kitchen Echo Show 8" -> esphome.kitchen_echo_show_8_...).
 # Find the exact name in Developer Tools > Actions (search "addon_command"),
-# or from the device's entity list. Replace `echo_show_8` below if your device
-# is named differently. The wrong name makes the action unavailable.
+# or from the device's entity list. The script below targets `show8`; on the
+# other Echo Show the same action is `esphome.show5_addon_command`. The wrong
+# name makes the action unavailable.
 # ---------------------------------------------------------------------------
 
 script:
@@ -44,7 +45,7 @@ script:
         required: true
         example: http://192.168.1.173:9000/recipes/chicken-tikka-masala
     sequence:
-      - action: esphome.echo_show_8_addon_command # TODO: confirm device name
+      - action: esphome.show8_addon_command
         data:
           addon: techo5-browser
           command: open
@@ -63,14 +64,14 @@ script:
 #      - choose:
 #          - conditions: "{{ page | default('') != '' }}"
 #            sequence:
-#              - action: esphome.echo_show_8_addon_command
+#              - action: esphome.show8_addon_command
 #                data:
 #                  addon: techo5-browser
 #                  command: open
 #                  args: "{{ {'page': page} | to_json }}"
 #          - conditions: "{{ url | default('') != '' }}"
 #            sequence:
-#              - action: esphome.echo_show_8_addon_command
+#              - action: esphome.show8_addon_command
 #                data:
 #                  addon: techo5-browser
 #                  command: open
