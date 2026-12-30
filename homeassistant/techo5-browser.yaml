@@ -1,0 +1,77 @@
+# techo5-browser: open a webpage full-screen on the Echo Show.
+#
+# The Home Assistant side of the techo5-browser add-on (HuskerMinion/techo5-browser).
+# The add-on itself runs ON the Echo Show (device setup page: System > Add-ons >
+# Browser > Install; needs TECHO5 v1.6.59+). This package gives the assistant a way
+# to tell the device which page to open — by URL, so it works for any site, not
+# just Mealie.
+#
+# Deploy:
+#   1. Copy this file to config/packages/techo5_browser.yaml on your Home
+#      Assistant server. If configuration.yaml has no packages yet, add:
+#        homeassistant:
+#          packages: !include_dir_named packages
+#   2. Restart Home Assistant.
+#   3. Expose the script so the agent can call it. This is an official Home
+#      Assistant feature ("Exposing scripts to conversation agents that use
+#      AI"): Settings > Automations & scenes > Scripts > "Show a webpage on the
+#      Echo Show" > Menu > Settings > Voice assistants > Expose > Assist.
+#      Then make sure the Device-control AI-tools set is enabled in your Local
+#      OpenAI LLM conversation agent's options. Once exposed the tool is named
+#      script__show_webpage and the model can call it.
+#      (If your agent hides unexposed tools via llm_intents, add this tool to
+#      the exposed set so the model sees it.)
+#
+# ---------------------------------------------------------------------------
+# IMPORTANT — confirm the device name before relying on this.
+# The action is `esphome.<device>_addon_command`, where <device> is the Echo
+# Show's name in Home Assistant, lowercased with spaces/punctuation turned into
+# underscores (e.g. "Kitchen Echo Show 8" -> esphome.kitchen_echo_show_8_...).
+# Find the exact name in Developer Tools > Actions (search "addon_command"),
+# or from the device's entity list. Replace `echo_show_8` below if your device
+# is named differently. The wrong name makes the action unavailable.
+# ---------------------------------------------------------------------------
+
+script:
+  show_webpage:
+    alias: Show a webpage on the Echo Show
+    description: >-
+      Opens a webpage URL full-screen on the Echo Show using the techo5-browser
+      add-on. Use for a recipe, a camera, or any page.
+    fields:
+      url:
+        description: The webpage address to display, e.g. a Mealie recipe page.
+        required: true
+        example: http://192.168.1.173:9000/recipes/chicken-tikka-masala
+    sequence:
+      - action: esphome.echo_show_8_addon_command # TODO: confirm device name
+        data:
+          addon: techo5-browser
+          command: open
+          args: "{{ {'url': url} | to_json }}"
+
+# Optional: the same script can open a page saved by name on the device instead
+# of a URL. Saved pages are configured on the device (System > Add-ons >
+# Browser: up to five, each a name and an address). Uncomment to add a `page`
+# field and prefer it when given.
+#    fields:
+#      url:
+#        description: The webpage address to display.
+#      page:
+#        description: A saved page's name on the device (alternative to url).
+#    sequence:
+#      - choose:
+#          - conditions: "{{ page | default('') != '' }}"
+#            sequence:
+#              - action: esphome.echo_show_8_addon_command
+#                data:
+#                  addon: techo5-browser
+#                  command: open
+#                  args: "{{ {'page': page} | to_json }}"
+#          - conditions: "{{ url | default('') != '' }}"
+#            sequence:
+#              - action: esphome.echo_show_8_addon_command
+#                data:
+#                  addon: techo5-browser
+#                  command: open
+#                  args: "{{ {'url': url} | to_json }}"
