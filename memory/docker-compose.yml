@@ -39,6 +39,10 @@ services:
       - MEALIE_MCP_TRANSPORT=http
       - MEALIE_MCP_HOST=0.0.0.0
       - MEALIE_MCP_AUTH_MODE=none
+      # Safe here: no published ports, Docker-network-only, reachable solely
+      # by mcp-proxy (which the LAN hits at :14000). Satisfies the container's
+      # guard that demands auth unless an inner layer enforces isolation.
+      - MEALIE_MCP_ALLOW_UNAUTHENTICATED_REMOTE=true
     # No `ports:` — stays internal on the Docker network, reachable only
     # by mcp-proxy. No secret on the wire, nothing exposed to the LAN.
     # To probe health: docker exec mealie-mcp <curl|wget> http://127.0.0.1:8000/healthz
