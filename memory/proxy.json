@@ -16,6 +16,16 @@
           "list": ["memory_search"]
         }
       }
+    },
+    "mealie": {
+      "url": "http://mealie-mcp:8000/mcp",
+      "transportType": "streamable-http",
+      "options": {
+        "toolFilter": {
+          "mode": "allow",
+          "list": ["search_recipes", "get_recipe", "create_recipe", "create_recipe_from_url", "add_shopping_list_items", "add_recipe_to_shopping_list", "set_shopping_list_items_checked"]
+        }
+      }
     }
   }
 }

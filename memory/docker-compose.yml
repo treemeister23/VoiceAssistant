@@ -10,6 +10,8 @@ services:
     depends_on:
       memory-mcp:
         condition: service_started
+      mealie-mcp:
+        condition: service_started
   memory-mcp:
     container_name: memory-mcp
     image: ghcr.io/doobidoo/mcp-memory-service:latest
@@ -26,3 +28,17 @@ services:
       - MCP_MEMORY_STORAGE_BACKEND=sqlite_vec
       - MCP_MEMORY_SQLITE_PRAGMAS=journal_mode=WAL,busy_timeout=15000
       - MCP_MEMORY_SQLITE_PATH=/data/memory.db
+  mealie-mcp:
+    container_name: mealie-mcp
+    image: ghcr.io/loidolt/mealie-agent-mcp:latest
+    restart: always
+    env_file:
+      - .env
+    environment:
+      - MEALIE_URL=http://192.168.1.173:9000
+      - MEALIE_MCP_TRANSPORT=http
+      - MEALIE_MCP_HOST=0.0.0.0
+      - MEALIE_MCP_AUTH_MODE=none
+    # No `ports:` — stays internal on the Docker network, reachable only
+    # by mcp-proxy. No secret on the wire, nothing exposed to the LAN.
+    # To probe health: docker exec mealie-mcp <curl|wget> http://127.0.0.1:8000/healthz
