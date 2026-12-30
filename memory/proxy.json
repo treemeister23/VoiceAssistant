@@ -23,7 +23,7 @@
       "options": {
         "toolFilter": {
           "mode": "allow",
-          "list": ["search_recipes", "get_recipe", "create_recipe", "create_recipe_from_url", "add_shopping_list_items", "add_recipe_to_shopping_list", "set_shopping_list_items_checked"]
+          "list": ["search_recipes", "get_recipe", "list_shopping_lists", "parse_ingredients", "create_recipe", "create_recipe_from_url", "add_shopping_list_items", "add_recipe_to_shopping_list", "set_shopping_list_items_checked"]
         }
       }
     }
